@@ -123,7 +123,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         [InlineKeyboardButton("LUCKYEGG88", url="https://luckyegg88.com/RFTELEGRAMADS")],
         [InlineKeyboardButton("MAHKOTA8", url="https://mkt8.vip/RFTELEGRAMADS1")],
     ])
-    await update.message.reply_text(welcome_text, reply_markup=brand_keyboard)
+    banner_url = "https://raw.githubusercontent.com/johnwck2009-ui/Gk9/main/bd38d828-161f-4af0-8dbd-4a28337cdfc5.jpeg"
+    await update.message.reply_photo(photo=banner_url, caption=welcome_text, reply_markup=brand_keyboard)
     await update.message.reply_text(
         "Choose an option below to play GK9:",
         reply_markup=menu_keyboard()
