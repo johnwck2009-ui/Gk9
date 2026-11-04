@@ -118,10 +118,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "⬇️ PILIH JENAMA KEGEMARAN ANDA DI BAWAH! ⬇️"
     )
     brand_keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("MY.CASH88", url="https://mycash88.com/RFTELEGRAMADS")],
-        [InlineKeyboardButton("GK9", url="https://gk9gk9.com/RFTELEGRAMADS")],
-        [InlineKeyboardButton("LUCKYEGG88", url="https://luckyegg88.com/RFTELEGRAMADS")],
-        [InlineKeyboardButton("MAHKOTA8", url="https://mkt8.vip/RFTELEGRAMADS1")],
+        [
+            InlineKeyboardButton("MY.CASH88", url="https://mycash88.com/RFTELEGRAMADS"),
+            InlineKeyboardButton("GK9", url="https://gk9gk9.com/RFTELEGRAMADS"),
+        ],
+        [
+            InlineKeyboardButton("LUCKYEGG88", url="https://luckyegg88.com/RFTELEGRAMADS"),
+            InlineKeyboardButton("MAHKOTA8", url="https://mkt8.vip/RFTELEGRAMADS1"),
+        ],
     ])
     banner_url = "https://raw.githubusercontent.com/johnwck2009-ui/Gk9/main/bd38d828-161f-4af0-8dbd-4a28337cdfc5.jpeg"
     await update.message.reply_photo(photo=banner_url, caption=welcome_text, reply_markup=brand_keyboard)
