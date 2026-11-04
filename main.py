@@ -106,10 +106,26 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     ensure_user(user.id, user.full_name or user.username or "Player")
     context.user_data.pop("current_question", None)
+    welcome_text = (
+        "💝✋👩👩‍💼✖️    😏🙂‍↕️😰😥\n\n"
+        "WELCOME TO SYARIKAT MY\n\n"
+        "⚡️4 JENAMA • 1 KELUARGA\n"
+        "⚡️BERSATU BERSAMA 4DGANG\n"
+        "⚡️4 JENAMA • 1 DESTINASI\n"
+        "━━━━━━━━━━━━━━━━━━\n\n"
+        "⭐️ Kenali Jenama Kami & Terokai Lebih Banyak Pilihan!\n"
+        "⭐️ DI BAWAH NAUNGAN 4DGANG GROUP\n\n"
+        "⬇️ PILIH JENAMA KEGEMARAN ANDA DI BAWAH! ⬇️"
+    )
+    brand_keyboard = InlineKeyboardMarkup([
+        [InlineKeyboardButton("MY.CASH88", url="https://mycash88.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("GK9", url="https://gk9gk9.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("LUCKYEGG88", url="https://luckyegg88.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("MAHKOTA8", url="https://mkt8.vip/RFTELEGRAMADS1")],
+    ])
+    await update.message.reply_text(welcome_text, reply_markup=brand_keyboard)
     await update.message.reply_text(
-        "⚽ Welcome to GK9 Who's That Player?\n\n"
-        "Think you know football? Identify players from clues, earn points, "
-        "take the Daily Challenge and climb the leaderboard.\n\nChoose an option below to get started.",
+        "Choose an option below to play GK9:",
         reply_markup=menu_keyboard()
     )
 
