@@ -2,7 +2,7 @@ import os
 import threading
 
 from flask import Flask
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardRemove, Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 TOKEN = os.getenv("BOT_TOKEN")
@@ -34,12 +34,16 @@ async def show_welcome(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "bd38d828-161f-4af0-8dbd-4a28337cdfc5.jpeg"
     )
     if update.message:
+        # Clear the old persistent gameplay keyboard shown at the bottom of the chat.
+        await update.message.reply_text("\u2063", reply_markup=ReplyKeyboardRemove())
         await update.message.reply_photo(
             photo=banner_url,
             caption=welcome_text,
             reply_markup=channel_keyboard(),
         )
     elif update.callback_query:
+        # Clear any old persistent gameplay keyboard before showing the welcome card.
+        await update.callback_query.message.reply_text("\u2063", reply_markup=ReplyKeyboardRemove())
         await update.callback_query.message.reply_photo(
             photo=banner_url,
             caption=welcome_text,
