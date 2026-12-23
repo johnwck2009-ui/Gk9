@@ -98,24 +98,20 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ensure_user(user.id, user.full_name or user.username or "Player")
     context.user_data.pop("current_question", None)
     welcome_text = (
-        "WELCOME TO SYARIKAT MY\n\n"
-        " ⚡️4 JENAMA • 1 KELUARGA\n"
-        " ⚡️BERSATU BERSAMA 4DGANG\n"
-        "⚡️4 JENAMA • 1 DESTINASI\n"
-        "━━━━━━━━━━━━━━━━━━\n\n"
-        "⭐️ Kenali Jenama Kami & Terokai Lebih Banyak Pilihan!\n"
-        "⭐️ DI BAWAH NAUNGAN 4DGANG GROUP\n\n"
-        "⬇️ PILIH JENAMA KEGEMARAN ANDA DI BAWAH! ⬇️"
+        "WELCOME!\n\n"
+        "⭐️ MYVIP8 (NEW COMPANY • FREE 37)\n"
+        "⭐️ MY.CASH88 (FREE RM24)\n"
+        "⭐️ GK9 (FREE RM24)\n"
+        "⭐️ LUCKYEGG88 (FREE RM11)\n"
+        "⭐️ MAHKOTA8 (FREE RM21)\n\n"
+        "⬇️ CHOOSE YOUR PREFERRED BRAND BELOW! ⬇️"
     )
     brand_keyboard = InlineKeyboardMarkup([
-        [
-            InlineKeyboardButton("MY.CASH88", url="https://mycash88.com/RFTELEGRAMADS"),
-            InlineKeyboardButton("GK9", url="https://gk9gk9.com/RFTELEGRAMADS"),
-        ],
-        [
-            InlineKeyboardButton("LUCKYEGG88", url="https://luckyegg88.com/RFTELEGRAMADS"),
-            InlineKeyboardButton("MAHKOTA8", url="https://mkt8.vip/RFTELEGRAMADS1"),
-        ],
+        [InlineKeyboardButton("MYVIP8 • FREE 37", url="https://myvip8.com/RFTELEGRAMADS99")],
+        [InlineKeyboardButton("MY.CASH88 • FREE RM24", url="https://mycash88.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("GK9 • FREE RM24", url="https://gk9gk9.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("LUCKYEGG88 • FREE RM11", url="https://luckyegg88.com/RFTELEGRAMADS")],
+        [InlineKeyboardButton("MAHKOTA8 • FREE RM21", url="https://mkt8.vip/RFTELEGRAMADS1")],
     ])
     banner_url = "https://raw.githubusercontent.com/johnwck2009-ui/Gk9/main/bd38d828-161f-4af0-8dbd-4a28337cdfc5.jpeg"
     # Remove only the old bottom gameplay keyboard; preserve all four brand links above.
