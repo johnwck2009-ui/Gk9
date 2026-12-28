@@ -98,13 +98,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ensure_user(user.id, user.full_name or user.username or "Player")
     context.user_data.pop("current_question", None)
     welcome_text = (
-        "WELCOME!\n\n"
-        "⭐️ MYVIP8 (NEW COMPANY • FREE 37)\n"
-        "⭐️ MY.CASH88 (FREE RM24)\n"
-        "⭐️ GK9 (FREE RM24)\n"
-        "⭐️ LUCKYEGG88 (FREE RM11)\n"
-        "⭐️ MAHKOTA8 (FREE RM21)\n\n"
-        "⬇️ CHOOSE YOUR PREFERRED BRAND BELOW! ⬇️"
+        "💝✋👩👩‍💼✖️    😏🙂‍↕️😰😥\n\n"
+        "WELCOME TO SYARIKAT MY\n\n"
+        " ⚡️5 JENAMA • 1 KELUARGA\n"
+        " ⚡️BERSATU BERSAMA 4DGANG\n"
+        "⚡️5 JENAMA • 1 DESTINASI\n"
+        "━━━━━━━━━━━━━━━━━━\n\n"
+        "⭐️ Kenali Jenama Kami & Terokai Lebih Banyak Pilihan!\n"
+        "⭐️ DI BAWAH NAUNGAN 4DGANG GROUP\n\n"
+        "⬇️ PILIH JENAMA KEGEMARAN ANDA DI BAWAH! ⬇️"
     )
     brand_keyboard = InlineKeyboardMarkup([
         [InlineKeyboardButton("MYVIP8 • FREE 37", url="https://myvip8.com/RFTELEGRAMADS99")],
