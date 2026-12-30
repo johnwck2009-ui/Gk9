@@ -98,7 +98,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ensure_user(user.id, user.full_name or user.username or "Player")
     context.user_data.pop("current_question", None)
     welcome_text = (
-        "💝✋👩👩‍💼✖️    😏🙂‍↕️😰😥\n\n"
         "WELCOME TO SYARIKAT MY\n\n"
         " ⚡️5 JENAMA • 1 KELUARGA\n"
         " ⚡️BERSATU BERSAMA 4DGANG\n"
