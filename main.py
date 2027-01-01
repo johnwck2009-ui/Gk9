@@ -204,6 +204,21 @@ async def callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.answer()
         await stats(update, context)
 
+
+async def get_emoji_ids(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Temporary diagnostic command for the two public custom emoji packs."""
+    for pack_name in ("syarikatmy9", "gang9909"):
+        try:
+            sticker_set = await context.bot.get_sticker_set(pack_name)
+            lines = [f"Pack: {pack_name}"]
+            for index, sticker in enumerate(sticker_set.stickers, 1):
+                emoji_id = getattr(sticker, "custom_emoji_id", None)
+                emoji = getattr(sticker, "emoji", None) or " "
+                lines.append(f"{index}. {emoji} | ID: {emoji_id or 'not returned'}")
+            await update.message.reply_text("\\n".join(lines))
+        except Exception as exc:
+            await update.message.reply_text(f"Could not read {pack_name}: {exc}")
+
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):
     print(f"Bot error: {context.error!r}")
 
@@ -213,6 +228,7 @@ def run_bot():
     application = Application.builder().token(TOKEN).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("help", start))
+    application.add_handler(CommandHandler("getemojiids", get_emoji_ids))
     application.add_handler(CallbackQueryHandler(callbacks))
     application.add_error_handler(error_handler)
     application.run_polling(drop_pending_updates=True)
