@@ -103,6 +103,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         '<tg-emoji emoji-id="6222205287349100075">✋</tg-emoji>'
         '<tg-emoji emoji-id="6219983883018967455">👩</tg-emoji>'
         '<tg-emoji emoji-id="6219759814575136111">👩‍💼</tg-emoji>  '
+        '✖️  '
         '<tg-emoji emoji-id="6219970164893425206">😏</tg-emoji>'
         '<tg-emoji emoji-id="6219933168045137690">🙂‍↕️</tg-emoji>'
         '<tg-emoji emoji-id="6219500471564901753">😰</tg-emoji>'
