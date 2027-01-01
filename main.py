@@ -8,7 +8,8 @@ from telegram import (
     InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardRemove,
     Update,
 )
-from telegram.ext import (
+from telegram.constants import ParseMode
+from telegram.ext (
     Application, CallbackQueryHandler, CommandHandler, ContextTypes,
 )
 
@@ -98,12 +99,20 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ensure_user(user.id, user.full_name or user.username or "Player")
     context.user_data.pop("current_question", None)
     welcome_text = (
+        '<tg-emoji emoji-id="6222125967893079657">💝</tg-emoji>'
+        '<tg-emoji emoji-id="6222205287349100075">✋</tg-emoji>'
+        '<tg-emoji emoji-id="6219983883018967455">👩</tg-emoji>'
+        '<tg-emoji emoji-id="6219759814575136111">👩‍💼</tg-emoji>  '
+        '<tg-emoji emoji-id="6219970164893425206">😏</tg-emoji>'
+        '<tg-emoji emoji-id="6219933168045137690">🙂‍↕️</tg-emoji>'
+        '<tg-emoji emoji-id="6219500471564901753">😰</tg-emoji>'
+        '<tg-emoji emoji-id="6219883771626265079">😥</tg-emoji>\n\n'
         "WELCOME TO SYARIKAT MY\n\n"
         " ⚡️5 JENAMA • 1 KELUARGA\n"
         " ⚡️BERSATU BERSAMA 4DGANG\n"
         "⚡️5 JENAMA • 1 DESTINASI\n"
         "━━━━━━━━━━━━━━━━━━\n\n"
-        "⭐️ Kenali Jenama Kami & Terokai Lebih Banyak Pilihan!\n"
+        "⭐️ Kenali Jenama Kami &amp; Terokai Lebih Banyak Pilihan!\n"
         "⭐️ DI BAWAH NAUNGAN 4DGANG GROUP\n\n"
         "⬇️ PILIH JENAMA KEGEMARAN ANDA DI BAWAH! ⬇️"
     )
@@ -117,7 +126,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     banner_url = "https://raw.githubusercontent.com/johnwck2009-ui/Gk9/main/bd38d828-161f-4af0-8dbd-4a28337cdfc5.jpeg"
     # Remove only the old bottom gameplay keyboard; preserve all four brand links above.
     await update.message.reply_text("\u2063", reply_markup=ReplyKeyboardRemove())
-    await update.message.reply_photo(photo=banner_url, caption=welcome_text, reply_markup=brand_keyboard)
+    await update.message.reply_photo(photo=banner_url, caption=welcome_text, parse_mode=ParseMode.HTML, reply_markup=brand_keyboard)
 
 async def send_question(update, context, daily=False, level=None):
     q = get_question(level=level, daily=daily)
@@ -205,20 +214,6 @@ async def callbacks(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await stats(update, context)
 
 
-async def get_emoji_ids(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """Temporary diagnostic command for the two public custom emoji packs."""
-    for pack_name in ("syarikatmy9", "gang9909"):
-        try:
-            sticker_set = await context.bot.get_sticker_set(pack_name)
-            lines = [f"Pack: {pack_name}"]
-            for index, sticker in enumerate(sticker_set.stickers, 1):
-                emoji_id = getattr(sticker, "custom_emoji_id", None)
-                emoji = getattr(sticker, "emoji", None) or " "
-                lines.append(f"{index}. {emoji} | ID: {emoji_id or 'not returned'}")
-            await update.message.reply_text("\\n".join(lines))
-        except Exception as exc:
-            await update.message.reply_text(f"Could not read {pack_name}: {exc}")
-
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):
     print(f"Bot error: {context.error!r}")
 
@@ -228,7 +223,6 @@ def run_bot():
     application = Application.builder().token(TOKEN).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("help", start))
-    application.add_handler(CommandHandler("getemojiids", get_emoji_ids))
     application.add_handler(CallbackQueryHandler(callbacks))
     application.add_error_handler(error_handler)
     application.run_polling(drop_pending_updates=True)
